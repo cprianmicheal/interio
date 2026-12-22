@@ -128,7 +128,23 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [pName, setPName] = useState('');
-  const [pCategory, setPCategory] = useState(store.categories[0]?.id || 'sofas');
+  const availableCategories = useMemo<Category[]>(() => {
+    const map = new Map<string, Category>();
+    store.categories.forEach((c) => {
+      if (c && c.id) map.set(c.id, c);
+    });
+    LUXURY_INTERIOR_CATEGORIES.forEach((preset) => {
+      if (!map.has(preset.id)) map.set(preset.id, preset);
+    });
+    if (map.size === 0) {
+      DEFAULT_DATA.categories.forEach((c) => map.set(c.id, c));
+    }
+    return Array.from(map.values());
+  }, [store.categories]);
+
+  const [pCategory, setPCategory] = useState(
+    () => store.categories[0]?.id || DEFAULT_DATA.categories[0]?.id || 'sofas'
+  );
   const [pPrice, setPPrice] = useState('');
   const [pDimensions, setPDimensions] = useState('');
   const [pMaterial, setPMaterial] = useState('');
@@ -408,7 +424,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const resetProductForm = () => {
     setEditingProductId(null);
     setPName('');
-    setPCategory(store.categories[0]?.id || 'sofas');
+    setPCategory(availableCategories[0]?.id || 'sofas');
     setPPrice('');
     setPDimensions('');
     setPMaterial('');
@@ -422,7 +438,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const startNewProduct = (defaultSections: ProductSection[] = ['new-arrivals', 'all-products']) => {
     setEditingProductId(null);
     setPName('');
-    setPCategory(store.categories[0]?.id || 'sofas');
+    setPCategory(availableCategories[0]?.id || 'sofas');
     setPPrice('');
     setPDimensions('');
     setPMaterial('');
@@ -436,7 +452,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const startEditProduct = (p: Product) => {
     setEditingProductId(p.id);
     setPName(p.name);
-    setPCategory(p.category);
+    setPCategory(
+      availableCategories.some((c) => c.id === p.category)
+        ? p.category
+        : availableCategories[0]?.id || 'sofas'
+    );
     setPPrice(String(p.price));
     setPDimensions(p.dimensions);
     setPMaterial(p.material);
@@ -493,12 +513,21 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       onShowToast('Please provide a valid product name and price', 'error');
       return;
     }
+    const chosenCat =
+      availableCategories.find((c) => c.id === pCategory) || availableCategories[0];
+    if (!chosenCat) {
+      onShowToast('Please select a category for this product', 'error');
+      return;
+    }
+    const nextCategories = store.categories.some((c) => c.id === chosenCat.id)
+      ? store.categories
+      : [...store.categories, chosenCat];
     const finalSections: ProductSection[] =
       pSections.length > 0 ? pSections : ['all-products'];
     const productObj: Product = {
       id: editingProductId || 'p' + Date.now(),
       name: pName.trim(),
-      category: pCategory,
+      category: chosenCat.id,
       price: numericPrice,
       featured: pFeatured || finalSections.includes('new-arrivals'),
       sections: finalSections,
@@ -512,9 +541,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       ? store.products.map((p) => (p.id === editingProductId ? productObj : p))
       : [productObj, ...store.products];
 
-    // If assigned to Hero Showcase and has a custom image, also keep Hero slide fresh if desired
-    onUpdateStore({ ...store, products: nextProducts });
-    onShowToast(editingProductId ? 'Product updated!' : 'New product published to selected sections!');
+    onUpdateStore({ ...store, categories: nextCategories, products: nextProducts });
+    onShowToast(
+      editingProductId
+        ? 'Product updated!'
+        : `Product published under "${chosenCat.name}"!`
+    );
     resetProductForm();
   };
 
@@ -1325,14 +1357,31 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block font-semibold text-slate-700 mb-1">Category *</label>
+                        <div className="flex items-center justify-between mb-1">
+                          <label htmlFor="admin-product-category" className="block font-semibold text-slate-700">
+                            Category *
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => setActiveTab('categories')}
+                            className="text-[11px] font-medium text-amber-700 hover:underline"
+                          >
+                            + Manage Categories
+                          </button>
+                        </div>
                         <select
-                          value={pCategory}
+                          id="admin-product-category"
+                          required
+                          value={
+                            availableCategories.some((c) => c.id === pCategory)
+                              ? pCategory
+                              : availableCategories[0]?.id || ''
+                          }
                           onChange={(e) => setPCategory(e.target.value)}
-                          className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
+                          className="w-full px-3 py-2 bg-white text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
                         >
-                          {store.categories.map((c) => (
-                            <option key={c.id} value={c.id}>
+                          {availableCategories.map((c) => (
+                            <option key={c.id} value={c.id} className="text-slate-900 bg-white">
                               {c.name}
                             </option>
                           ))}
@@ -1378,6 +1427,53 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           placeholder="https://..."
                           className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
                         />
+                      </div>
+                    </div>
+
+                    {/* Quick Visual Category Picker */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="block font-semibold text-slate-700">
+                          Choose Product Category
+                        </label>
+                        <span className="text-[11px] text-slate-500">
+                          Selected:{' '}
+                          <strong className="text-slate-900">
+                            {availableCategories.find((c) => c.id === pCategory)?.name ||
+                              availableCategories[0]?.name ||
+                              'None'}
+                          </strong>
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                        {availableCategories.map((c) => {
+                          const active =
+                            (availableCategories.some((cat) => cat.id === pCategory)
+                              ? pCategory
+                              : availableCategories[0]?.id) === c.id;
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              onClick={() => setPCategory(c.id)}
+                              className={`flex items-center gap-2 p-2 rounded-lg border text-left transition ${
+                                active
+                                  ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                                  : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-amber-500 hover:bg-amber-50/40'
+                              }`}
+                            >
+                              <img
+                                src={c.image}
+                                alt={c.name}
+                                referrerPolicy="no-referrer"
+                                onError={handleImgFallback}
+                                className="w-7 h-7 rounded object-cover bg-slate-200 shrink-0"
+                              />
+                              <span className="text-[11px] font-semibold truncate flex-1">{c.name}</span>
+                              {active && <span className="text-[11px] shrink-0">✓</span>}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 

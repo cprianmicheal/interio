@@ -159,8 +159,10 @@ export default function App() {
         if (!active) return;
         if (res.configured && res.store) {
           setSupabaseReady(true);
-          setStore(res.store);
-          safeSetStorage(STORAGE_KEY, JSON.stringify(res.store));
+          if (res.store.products.length > 0 || res.store.categories.length > 0) {
+            setStore(res.store);
+            safeSetStorage(STORAGE_KEY, JSON.stringify(res.store));
+          }
         }
       } catch {
         // Gracefully stay in local preview mode if API backend is unavailable

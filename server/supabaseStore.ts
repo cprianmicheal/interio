@@ -41,6 +41,17 @@ function getSessionSecret(): string {
   return EPHEMERAL_SESSION_SECRET;
 }
 
+let cachedSupabaseClient: { key: string; client: SupabaseClient } | null = null;
+
+function formatSupabaseError(err: { message?: string; details?: string; code?: string } | null | undefined): string {
+  if (!err) return 'Unknown Supabase database error.';
+  const msg = String(err.message || err.details || 'Database request failed');
+  if (/fetch failed|cancelled|aborted|enotfound|econnreset|etimedout/i.test(msg)) {
+    return 'Unable to reach Supabase right now. Check your SUPABASE_URL, network connection, or whether your Supabase project is paused.';
+  }
+  return msg;
+}
+
 export function getSupabaseClient(): SupabaseClient | null {
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -53,12 +64,32 @@ export function getSupabaseClient(): SupabaseClient | null {
   } catch {
     return null;
   }
-  return createClient(baseUrl, key, {
+  const cacheKey = `${baseUrl}|${key}`;
+  if (cachedSupabaseClient && cachedSupabaseClient.key === cacheKey) {
+    return cachedSupabaseClient.client;
+  }
+  const client = createClient(baseUrl, key, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
     },
+    global: {
+      fetch: async (input, init) => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        try {
+          return await fetch(input, {
+            ...init,
+            signal: init?.signal || controller.signal,
+          });
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      },
+    },
   });
+  cachedSupabaseClient = { key: cacheKey, client };
+  return client;
 }
 
 // ==================== PASSWORD & TOKEN CRYPTO HELPERS ====================
@@ -242,7 +273,11 @@ function mapOrders(
   }));
 }
 
-async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preserveAdminHash = true): Promise<void> {
+async function seedCatalogToSupabase(
+  sb: SupabaseClient,
+  data: StoreData,
+  preserveAdminHash = true
+): Promise<{ ok: boolean; error?: string }> {
   let existingAdminHash: string | null = null;
   if (preserveAdminHash) {
     const { data: cfgRow, error: cfgErr } = await sb
@@ -250,6 +285,9 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
       .select('admin_passcode_hash')
       .eq('id', 'default')
       .maybeSingle();
+    if (cfgErr && cfgErr.code !== '42703') {
+      return { ok: false, error: formatSupabaseError(cfgErr) };
+    }
     if (!cfgErr && cfgRow && typeof cfgRow.admin_passcode_hash === 'string') {
       existingAdminHash = cfgRow.admin_passcode_hash;
     }
@@ -277,13 +315,20 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
   }
 
   const { error: upsertCfgErr } = await sb.from('site_config').upsert(cfgPayload);
-  if (upsertCfgErr && upsertCfgErr.code === '42703') {
-    delete cfgPayload.admin_passcode_hash;
-    await sb.from('site_config').upsert(cfgPayload);
+  if (upsertCfgErr) {
+    if (upsertCfgErr.code === '42703') {
+      delete cfgPayload.admin_passcode_hash;
+      const { error: retryCfgErr } = await sb.from('site_config').upsert(cfgPayload);
+      if (retryCfgErr) {
+        return { ok: false, error: formatSupabaseError(retryCfgErr) };
+      }
+    } else {
+      return { ok: false, error: formatSupabaseError(upsertCfgErr) };
+    }
   }
 
   if (data.siteConfig.bankAccounts.length) {
-    await sb.from('bank_accounts').upsert(
+    const { error } = await sb.from('bank_accounts').upsert(
       data.siteConfig.bankAccounts.map((b) => ({
         id: b.id,
         bank_name: b.bankName,
@@ -293,10 +338,11 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
         active: b.active,
       }))
     );
+    if (error) return { ok: false, error: formatSupabaseError(error) };
   }
 
   if (data.siteConfig.paymentGateways.length) {
-    await sb.from('payment_gateways').upsert(
+    const { error } = await sb.from('payment_gateways').upsert(
       data.siteConfig.paymentGateways.map((g) => ({
         id: g.id,
         name: g.name,
@@ -305,10 +351,11 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
         active: g.active,
       }))
     );
+    if (error) return { ok: false, error: formatSupabaseError(error) };
   }
 
   if (data.categories.length) {
-    await sb.from('categories').upsert(
+    const { error } = await sb.from('categories').upsert(
       data.categories.map((c, idx) => ({
         id: c.id,
         name: c.name,
@@ -316,14 +363,16 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
         sort_order: idx,
       }))
     );
+    if (error) return { ok: false, error: formatSupabaseError(error) };
   }
 
+  const validCategoryIds = new Set((data.categories || []).map((c) => c.id));
   if (data.products.length) {
-    await sb.from('products').upsert(
+    const { error: prodErr } = await sb.from('products').upsert(
       data.products.map((p) => ({
         id: p.id,
         name: p.name,
-        category_id: p.category,
+        category_id: p.category && validCategoryIds.has(p.category) ? p.category : null,
         price: p.price,
         featured: p.featured,
         sections: p.sections && p.sections.length ? p.sections : ['all-products'],
@@ -333,10 +382,13 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
         image: p.image,
       }))
     );
+    if (prodErr) {
+      return { ok: false, error: formatSupabaseError(prodErr) };
+    }
   }
 
   if (data.projects.length) {
-    await sb.from('projects').upsert(
+    const { error } = await sb.from('projects').upsert(
       data.projects.map((proj) => ({
         id: proj.id,
         title: proj.title,
@@ -346,17 +398,27 @@ async function seedCatalogToSupabase(sb: SupabaseClient, data: StoreData, preser
         summary: proj.summary,
       }))
     );
+    if (error) return { ok: false, error: formatSupabaseError(error) };
   }
+
+  return { ok: true };
 }
 
-async function ensureSeeded(sb: SupabaseClient): Promise<void> {
-  const [{ count: prodCount }, { count: catCount }] = await Promise.all([
+async function ensureSeeded(sb: SupabaseClient): Promise<{ ok: boolean; error?: string }> {
+  const [prodCheck, catCheck] = await Promise.all([
     sb.from('products').select('id', { count: 'exact', head: true }),
     sb.from('categories').select('id', { count: 'exact', head: true }),
   ]);
-  if ((prodCount || 0) === 0 && (catCount || 0) === 0) {
-    await seedCatalogToSupabase(sb, deepClone(DEFAULT_DATA), true);
+  if (prodCheck.error || catCheck.error) {
+    return {
+      ok: false,
+      error: formatSupabaseError(prodCheck.error || catCheck.error),
+    };
   }
+  if ((prodCheck.count || 0) === 0 && (catCheck.count || 0) === 0) {
+    return await seedCatalogToSupabase(sb, deepClone(DEFAULT_DATA), true);
+  }
+  return { ok: true };
 }
 
 async function getClaimedAdminHash(sb: SupabaseClient | null): Promise<string | null> {
@@ -510,7 +572,17 @@ export async function handleApiRequest(
 
     // 3. PUBLIC STORE CATALOG
     if (method === 'GET' && path === '/api/store') {
-      await ensureSeeded(sb);
+      const seedRes = await ensureSeeded(sb);
+      if (!seedRes.ok) {
+        return {
+          status: 503,
+          data: {
+            configured: false,
+            unreachable: true,
+            error: seedRes.error,
+          },
+        };
+      }
       const [cfgRes, bankRes, gwRes, catRes, prodRes, projRes] = await Promise.all([
         sb.from('site_config').select('*').eq('id', 'default').maybeSingle(),
         sb.from('bank_accounts').select('*').eq('active', true).order('created_at', { ascending: false }),
@@ -519,6 +591,17 @@ export async function handleApiRequest(
         sb.from('products').select('*').order('created_at', { ascending: false }),
         sb.from('projects').select('*').order('created_at', { ascending: false }),
       ]);
+      const readErr = cfgRes.error || catRes.error || prodRes.error || projRes.error || bankRes.error || gwRes.error;
+      if (readErr) {
+        return {
+          status: 503,
+          data: {
+            configured: false,
+            unreachable: true,
+            error: formatSupabaseError(readErr),
+          },
+        };
+      }
 
       const banks: BankAccount[] = (bankRes.data || []).map((b) => ({
         id: String(b.id),
@@ -1108,7 +1191,13 @@ export async function handleApiRequest(
       }
 
       if (method === 'GET' && path === '/api/admin/store') {
-        await ensureSeeded(sb);
+        const seedRes = await ensureSeeded(sb);
+        if (!seedRes.ok) {
+          return {
+            status: 503,
+            data: { error: seedRes.error },
+          };
+        }
         const [
           cfgRes,
           bankRes,
@@ -1136,6 +1225,10 @@ export async function handleApiRequest(
           sb.from('customer_accounts').select('id, name, email, phone, created_at, failed_attempts, locked_until').order('created_at', { ascending: false }),
           sb.from('recovery_messages').select('*').order('created_at', { ascending: false }),
         ]);
+        const adminReadErr = cfgRes.error || catRes.error || prodRes.error || projRes.error || orderRes.error;
+        if (adminReadErr) {
+          return { status: 503, data: { error: formatSupabaseError(adminReadErr) } };
+        }
 
         const banks: BankAccount[] = (bankRes.data || []).map((b) => ({
           id: String(b.id),
@@ -1248,7 +1341,10 @@ export async function handleApiRequest(
           return { status: 400, data: { error: 'Invalid store payload.' } };
         }
 
-        await seedCatalogToSupabase(sb, nextStore, true);
+        const seedRes = await seedCatalogToSupabase(sb, nextStore, true);
+        if (!seedRes.ok) {
+          return { status: 503, data: { error: seedRes.error } };
+        }
 
         // Sync deletions cleanly for catalog, payments & operational tables
         await Promise.all([
@@ -1377,7 +1473,10 @@ export async function handleApiRequest(
 
       if (method === 'POST' && path === '/api/admin/reset') {
         const fresh = deepClone(DEFAULT_DATA);
-        await seedCatalogToSupabase(sb, fresh, true);
+        const seedRes = await seedCatalogToSupabase(sb, fresh, true);
+        if (!seedRes.ok) {
+          return { status: 503, data: { error: seedRes.error } };
+        }
         await Promise.all([
           syncTableDeletions(
             sb,
