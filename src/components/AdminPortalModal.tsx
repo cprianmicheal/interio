@@ -47,6 +47,7 @@ import {
   deepClone,
   FALLBACK_IMG,
   formatNaira,
+  LUXURY_INTERIOR_CATEGORIES,
 } from '../data/defaultData';
 import { sanitizeExternalUrl } from '../utils/security';
 import { claimAdminPasscode, fetchAdminStatus, loginAdminPasscode } from '../utils/api';
@@ -573,9 +574,15 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
     const id = cName
       .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-');
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const finalId = id || 'cat-' + Date.now();
+    if (store.categories.some((c) => c.id === finalId)) {
+      onShowToast('A category with that name already exists.', 'info');
+      return;
+    }
     const newCat: Category = {
-      id: id || 'cat-' + Date.now(),
+      id: finalId,
       name: cName.trim(),
       image: cImage.trim() || FALLBACK_IMG,
     };
@@ -583,6 +590,26 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
     setCName('');
     setCImage('');
     onShowToast('Category created!');
+  };
+
+  const handleAddLuxuryPreset = (preset: Category) => {
+    if (store.categories.some((c) => c.id === preset.id)) {
+      onShowToast(`"${preset.name}" is already in your categories.`, 'info');
+      return;
+    }
+    onUpdateStore({ ...store, categories: [...store.categories, preset] });
+    onShowToast(`"${preset.name}" category added!`);
+  };
+
+  const handleAddAllLuxuryPresets = () => {
+    const existingIds = new Set(store.categories.map((c) => c.id));
+    const missing = LUXURY_INTERIOR_CATEGORIES.filter((c) => !existingIds.has(c.id));
+    if (!missing.length) {
+      onShowToast('All luxury interior categories are already added.', 'info');
+      return;
+    }
+    onUpdateStore({ ...store, categories: [...store.categories, ...missing] });
+    onShowToast(`Added ${missing.length} luxury interior categories!`);
   };
 
   const handleAddProject = (e: React.FormEvent) => {
@@ -1590,39 +1617,82 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
             {/* -------------------- 3. CATEGORIES -------------------- */}
             {activeTab === 'categories' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <form
-                  onSubmit={handleAddCategory}
-                  className="lg:col-span-4 bg-white p-5 border border-slate-200 rounded-xl space-y-3.5 text-xs h-fit"
-                >
-                  <h4 className="text-sm font-bold text-slate-900">Create Category</h4>
-                  <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Category Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={cName}
-                      onChange={(e) => setCName(e.target.value)}
-                      placeholder="e.g. Outdoor Lounge"
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Cover Image URL</label>
-                    <input
-                      type="text"
-                      value={cImage}
-                      onChange={(e) => setCImage(e.target.value)}
-                      placeholder="https://..."
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full bg-[#0F172A] hover:bg-gold-500 hover:text-onyx-900 text-white font-semibold py-2.5 rounded-lg transition"
+                <div className="lg:col-span-4 space-y-4 h-fit">
+                  <form
+                    onSubmit={handleAddCategory}
+                    className="bg-white p-5 border border-slate-200 rounded-xl space-y-3.5 text-xs"
                   >
-                    Add Category
-                  </button>
-                </form>
+                    <h4 className="text-sm font-bold text-slate-900">Create Category</h4>
+                    <div>
+                      <label className="block font-semibold text-slate-700 mb-1">Category Name *</label>
+                      <input
+                        type="text"
+                        required
+                        value={cName}
+                        onChange={(e) => setCName(e.target.value)}
+                        placeholder="e.g. Luxury Interiors"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-slate-700 mb-1">Cover Image URL</label>
+                      <input
+                        type="text"
+                        value={cImage}
+                        onChange={(e) => setCImage(e.target.value)}
+                        placeholder="https://..."
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="w-full bg-[#0F172A] hover:bg-gold-500 hover:text-onyx-900 text-white font-semibold py-2.5 rounded-lg transition"
+                    >
+                      Add Category
+                    </button>
+                  </form>
+
+                  <div className="bg-white p-5 border border-slate-200 rounded-xl space-y-3 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm font-bold text-slate-900">Luxury Interior Categories</h4>
+                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                    </div>
+                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                      One-click add curated luxury interior categories to your admin panel, product selector, and storefront.
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {LUXURY_INTERIOR_CATEGORIES.map((preset) => {
+                        const exists = store.categories.some((c) => c.id === preset.id);
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            disabled={exists}
+                            onClick={() => handleAddLuxuryPreset(preset)}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition ${
+                              exists
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-700 cursor-default'
+                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-gold-500 hover:text-onyx-900 hover:border-gold-500'
+                            }`}
+                          >
+                            {exists ? `✓ ${preset.name}` : `+ ${preset.name}`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {LUXURY_INTERIOR_CATEGORIES.some(
+                      (preset) => !store.categories.some((c) => c.id === preset.id)
+                    ) && (
+                      <button
+                        type="button"
+                        onClick={handleAddAllLuxuryPresets}
+                        className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 rounded-lg transition"
+                      >
+                        Add All Missing Luxury Categories
+                      </button>
+                    )}
+                  </div>
+                </div>
 
                 <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
                   <table className="w-full text-left text-xs">

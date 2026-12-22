@@ -1,4 +1,4 @@
-import { CartItem, StoreData } from '../types';
+import { CartItem, Category, StoreData } from '../types';
 
 export const STORAGE_KEY = 'norvik_furniture_store_v1';
 export const CART_STORAGE_KEY = 'norvik_cart_v1';
@@ -138,6 +138,36 @@ export const DEFAULT_DATA: StoreData = {
       id: 'office',
       name: 'Office Furniture',
       image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'luxury-interiors',
+      name: 'Luxury Interiors',
+      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'living-room',
+      name: 'Living Room Sets',
+      image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'accent-chairs',
+      name: 'Accent Chairs',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'tv-consoles',
+      name: 'TV Units & Consoles',
+      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'lighting-decor',
+      name: 'Lighting & Decor',
+      image: 'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=700&q=80',
+    },
+    {
+      id: 'outdoor-lounge',
+      name: 'Outdoor Lounge',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80',
     },
   ],
   products: [
@@ -286,6 +316,8 @@ export const DEFAULT_DATA: StoreData = {
   accounts: [],
   recoveryMessages: [],
 };
+
+export const LUXURY_INTERIOR_CATEGORIES: Category[] = DEFAULT_DATA.categories.slice(6);
 
 export function loadStore(): StoreData {
   try {
