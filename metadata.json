@@ -1,0 +1,6 @@
+{
+  "name": "NORVIK FURNITURE AND INTERIORS",
+  "description": "Norvik Furniture and Interiors - Premium handcrafted sofas, beds, kitchen cabinets, dining sets, wardrobes, and bespoke interiors in Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

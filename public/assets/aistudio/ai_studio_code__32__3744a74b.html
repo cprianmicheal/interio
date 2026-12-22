@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORVIK FURNITURE AND INTERIORS | Crafting Comfort. Inspiring Living.</title>
+  <meta name="description" content="Norvik Furniture and Interiors - Premium handcrafted sofas, beds, kitchen cabinets, dining sets, wardrobes, and bespoke interiors in Nigeria." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              espresso: {
+                950: '#160C07',
+                900: '#21130C',
+                800: '#2C1B11',
+                700: '#3B2518',
+                600: '#4F3322',
+              },
+              gold: {
+                300: '#F1D299',
+                400: '#E5BA73',
+                500: '#D4A152',
+                600: '#B88438',
+              },
+              cream: {
+                50: '#FCF9F5',
+                100: '#FAF6F0',
+                200: '#F2EAE0',
+                300: '#E7DACB',
+              }
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF6F0;
+      color: #24160E;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .section-heading::before,
+    .section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #CBB9A4, transparent);
+      max-width: 340px;
+    }
+
+    .seal-ring {
+      background: radial-gradient(circle at 30% 30%, #3d2819, #180e08 75%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 2px #E5BA73, inset 0 0 0 5px rgba(229, 186, 115, 0.25);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EAE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B6B4F;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5E432E;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+    .wa-float {
+      animation: waPulse 2.4s infinite;
+    }
+
+    .modal-fade {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-espresso-950">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-espresso-950 text-cream-200/90 text-xs border-b border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a id="topPhoneLink" href="tel:+2347067194177" class="flex items-center gap-1.5 hover:text-gold-400 transition">
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span id="topPhoneText">+234 706 719 4177</span>
+        </a>
+        <span class="text-white/25 hidden sm:inline">|</span>
+        <span id="topHoursText" class="hidden sm:inline text-cream-200/80">Mon – Sat: 8am – 7pm</span>
+      </div>
+
+      <p id="topSloganText" class="hidden md:block font-serif italic text-gold-300 tracking-wide text-[13px]">
+        Crafting Comfort. Inspiring Living.
+      </p>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openTrackOrderModal()" class="text-[11px] text-gold-300 hover:text-gold-400 underline underline-offset-2 mr-1">
+          Track Order
+        </button>
+        <span class="text-white/25">|</span>
+        <div class="flex items-center gap-2.5 text-cream-200/85">
+          <button type="button" onclick="scrollToSection('footer')" aria-label="Facebook" class="hover:text-gold-400 transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          </button>
+          <button type="button" onclick="scrollToSection('footer')" aria-label="Instagram" class="hover:text-gold-400 transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm4.25 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zm4.75-2.75a1 1 0 110 2 1 1 0 010-2z"/></svg>
+          </button>
+          <button type="button" onclick="scrollToSection('footer')" aria-label="TikTok" class="hover:text-gold-400 transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298 0 .593.046.877.136V9.4a6.33 6.33 0 00-.877-.061A6.34 6.34 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z"/></svg>
+          </button>
+          <button type="button" onclick="scrollToSection('footer')" aria-label="YouTube" class="hover:text-gold-400 transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3.01 3.01 0 00-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3.01 3.01 0 002.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 002.12-2.13A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-espresso-900/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+
+      <!-- Logo -->
+      <button type="button" onclick="setActiveNav('home'); resetFilters(); scrollToSection('home')" class="flex items-center gap-3 shrink-0 group text-left">
+        <div class="w-11 h-11 flex items-center justify-center">
+          <svg viewBox="0 0 64 56" class="w-11 h-10 text-gold-400 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 25L32 5L60 25" stroke-width="2.8"/>
+            <path d="M10 22V48H54V22" stroke-width="2.2"/>
+            <rect x="17" y="30" width="30" height="10" rx="2.5" fill="currentColor" fill-opacity="0.18"/>
+            <path d="M14 35C14 33 16 32 18 32V42H14V35Z" fill="currentColor"/>
+            <path d="M50 35C50 33 48 32 46 32V42H50V35Z" fill="currentColor"/>
+            <path d="M18 42V45M46 42V45" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-xl sm:text-[22px] text-gold-400 tracking-wide">NORVIK</div>
+          <div class="font-serif italic text-[11px] sm:text-xs text-cream-200/85 -mt-0.5">Furniture &amp; Interiors</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-[14px] font-medium">
+        <button type="button" onclick="setActiveNav('home'); resetFilters(); scrollToSection('home')" data-nav="home" class="nav-pill bg-gold-400 text-espresso-950 font-semibold px-4 py-1.5 rounded-md transition">
+          Home
+        </button>
+
+        <!-- Products Dropdown -->
+        <div class="relative group">
+          <button type="button" onclick="setActiveNav('products'); scrollToSection('productsSection')" data-nav="products" class="nav-pill flex items-center gap-1 px-3.5 py-1.5 rounded-md text-cream-100 hover:text-gold-400 transition">
+            Our Products
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+            <div id="navCategoryDropdown" class="bg-espresso-900 border border-gold-400/25 rounded-lg shadow-2xl py-2 text-sm">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="setActiveNav('custom'); openCustomOrderModal()" data-nav="custom" class="nav-pill px-3.5 py-1.5 rounded-md text-cream-100 hover:text-gold-400 transition">
+          Custom Order
+        </button>
+        <button type="button" onclick="setActiveNav('projects'); openProjectsModal()" data-nav="projects" class="nav-pill px-3.5 py-1.5 rounded-md text-cream-100 hover:text-gold-400 transition">
+          Our Projects
+        </button>
+        <button type="button" onclick="setActiveNav('about'); openAboutModal()" data-nav="about" class="nav-pill px-3.5 py-1.5 rounded-md text-cream-100 hover:text-gold-400 transition">
+          About Us
+        </button>
+        <button type="button" onclick="setActiveNav('contact'); openContactModal()" data-nav="contact" class="nav-pill px-3.5 py-1.5 rounded-md text-cream-100 hover:text-gold-400 transition">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Search + Cart + Mobile Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <form onsubmit="handleSearchSubmit(event)" class="hidden sm:flex items-center bg-white rounded-full px-3.5 py-1.5 w-48 md:w-56 lg:w-64 shadow-inner">
+          <input
+            id="desktopSearchInput"
+            type="text"
+            oninput="liveSearchProducts(this.value)"
+            placeholder="Search furniture..."
+            class="w-full text-xs sm:text-sm text-espresso-900 placeholder:text-espresso-700/55 bg-transparent focus:outline-none"
+          />
+          <button type="submit" aria-label="Search" class="text-espresso-800 hover:text-gold-600 ml-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Cart Button -->
+        <button type="button" onclick="openCartDrawer()" aria-label="Open Cart" class="relative p-2 rounded-lg hover:bg-white/10 transition">
+          <svg class="w-6 h-6 text-cream-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cartCountBadge" class="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">
+            0
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition">
+          <svg class="w-6 h-6 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-espresso-950 border-t border-white/10 px-4 py-4 space-y-3">
+      <form onsubmit="handleSearchSubmit(event)" class="flex items-center bg-white rounded-full px-3.5 py-2">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          oninput="liveSearchProducts(this.value)"
+          placeholder="Search sofas, beds, cabinets..."
+          class="w-full text-sm text-espresso-900 placeholder:text-espresso-700/55 bg-transparent focus:outline-none"
+        />
+        <button type="submit" aria-label="Search mobile" class="text-espresso-800 ml-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </button>
+      </form>
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <button type="button" onclick="toggleMobileMenu(); resetFilters(); scrollToSection('home')" class="bg-gold-400 text-espresso-950 font-semibold px-3 py-2 rounded-md text-center">Home</button>
+        <button type="button" onclick="toggleMobileMenu(); scrollToSection('productsSection')" class="bg-espresso-800 text-cream-100 px-3 py-2 rounded-md text-center">Our Products</button>
+        <button type="button" onclick="toggleMobileMenu(); openCustomOrderModal()" class="bg-espresso-800 text-cream-100 px-3 py-2 rounded-md text-center">Custom Order</button>
+        <button type="button" onclick="toggleMobileMenu(); openProjectsModal()" class="bg-espresso-800 text-cream-100 px-3 py-2 rounded-md text-center">Our Projects</button>
+        <button type="button" onclick="toggleMobileMenu(); openAboutModal()" class="bg-espresso-800 text-cream-100 px-3 py-2 rounded-md text-center">About Us</button>
+        <button type="button" onclick="toggleMobileMenu(); openContactModal()" class="bg-espresso-800 text-cream-100 px-3 py-2 rounded-md text-center">Contact</button>
+      </div>
+      <div class="pt-1 flex justify-between items-center text-xs text-cream-200/70">
+        <span>Hours: Mon – Sat, 8am – 7pm</span>
+        <button type="button" onclick="toggleMobileMenu(); openAdminAuthModal()" class="text-gold-400 underline">Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative w-full h-[460px] sm:h-[520px] lg:h-[560px] overflow-hidden bg-espresso-950">
+    <img
+      id="heroSlideImage"
+      src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80"
+      alt="Norvik Luxury Living Room Furniture"
+      onerror="imgFallback(this)"
+      class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700"
+    />
+    <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(24,14,8,0.88) 0%, rgba(28,16,9,0.68) 44%, rgba(28,16,9,0.18) 82%, rgba(28,16,9,0.1) 100%);"></div>
+
+    <div class="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+      <div class="max-w-xl lg:max-w-2xl">
+        <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-gold-300 font-semibold mb-2.5 bg-espresso-950/60 border border-gold-400/30 px-3 py-1 rounded-full">
+          Norvik Furniture &amp; Interiors
+        </span>
+        <h1 id="heroTitle" class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.12] tracking-tight drop-shadow-md">
+          Premium Furniture<br />for a <span class="italic text-gold-300 font-semibold">Stylish</span> Living
+        </h1>
+        <p id="heroSubtitle" class="mt-4 text-sm sm:text-base lg:text-lg text-cream-100/90 max-w-lg leading-relaxed">
+          Beautifully crafted sofas, beds, kitchen cabinets and more – designed for your comfort.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+          <button type="button" onclick="scrollToSection('productsSection')" class="inline-flex items-center gap-2.5 bg-gold-400 hover:bg-gold-300 text-espresso-950 font-semibold px-5 sm:px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition text-sm sm:text-[15px]">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            Shop Collection &rarr;
+          </button>
+
+          <button type="button" onclick="openCustomOrderModal()" class="inline-flex items-center gap-2 bg-espresso-950/75 hover:bg-espresso-900 text-cream-100 border border-gold-300/60 hover:border-gold-400 font-medium px-5 sm:px-6 py-3 rounded-lg backdrop-blur-sm transition text-sm sm:text-[15px]">
+            Request Custom Design
+          </button>
+        </div>
+      </div>
+
+      <div id="heroDots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="hidden sm:flex absolute bottom-6 right-6 lg:right-10 w-28 h-28 lg:w-32 lg:h-32 rounded-full seal-ring flex-col items-center justify-center text-center p-3 select-none">
+        <div class="text-gold-400 text-[10px] tracking-widest mb-0.5">&#9733;&#9733;&#9733;</div>
+        <div class="font-serif font-bold text-gold-300 text-[12px] lg:text-[13px] leading-tight">
+          Quality<br />Craftsmanship<br />Guaranteed
+        </div>
+        <div class="text-gold-400 text-[10px] tracking-widest mt-0.5">&#9733;&#9733;&#9733;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR FURNITURE CATEGORIES ==================== -->
+  <section id="categoriesSection" class="py-10 sm:py-12 bg-cream-100">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="section-heading font-serif text-2xl sm:text-[28px] font-bold text-espresso-900 mb-7 text-center">
+        Our Furniture Categories
+      </h2>
+
+      <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Dynamically rendered category cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR CRAFTSMANSHIP ==================== -->
+  <section id="craftsmanshipSection" class="py-10 sm:py-12 bg-cream-200/80 border-y border-cream-300/70">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-3 space-y-4">
+          <h2 id="craftTitle" class="font-serif text-2xl sm:text-[30px] font-bold text-espresso-900 leading-tight">
+            Our Craftsmanship
+          </h2>
+          <p id="craftDesc" class="text-sm sm:text-[15px] text-espresso-700 leading-relaxed">
+            From our workshop to your home, experience the fine quality of our handwork.
+          </p>
+          <div>
+            <button type="button" onclick="openProjectsModal()" class="inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-500 text-espresso-950 font-semibold px-5 py-2.5 rounded-lg shadow transition text-sm">
+              View Our Work &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="craftGalleryGrid" class="lg:col-span-9 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <!-- Dynamically rendered workshop cards -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PRODUCTS & CATALOG ==================== -->
+  <section id="productsSection" class="py-12 sm:py-14 bg-cream-100">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="productsSectionTitle" class="section-heading font-serif text-2xl sm:text-[28px] font-bold text-espresso-900 mb-5 text-center">
+        Featured Products
+      </h2>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+        <div id="categoryFilterPills" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span id="productResultCount" class="text-espresso-700 font-medium"></span>
+          <select id="sortProductsSelect" onchange="renderProducts()" class="bg-white border border-cream-300 rounded-lg px-3 py-1.5 text-espresso-900 focus:outline-none focus:border-gold-500">
+            <option value="featured">Featured First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A – Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Dynamically rendered product cards -->
+      </div>
+
+      <div id="productsEmptyState" class="hidden text-center py-14 bg-white rounded-xl border border-cream-300">
+        <p class="font-serif text-xl text-espresso-900 font-semibold">No matching furniture found</p>
+        <p class="text-sm text-espresso-700 mt-1">Try another search term or browse all categories.</p>
+        <button type="button" onclick="resetFilters()" class="mt-4 bg-gold-400 hover:bg-gold-500 text-espresso-950 font-semibold px-5 py-2 rounded-lg text-sm">
+          Show All Furniture
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUE PROPOSITIONS / TRUST STRIP ==================== -->
+  <section class="bg-espresso-800 text-cream-100 border-t border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+
+        <div class="flex items-center justify-center gap-3.5 py-3 sm:py-1 px-4">
+          <svg class="w-9 h-9 text-gold-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+          <div class="text-sm font-medium leading-snug">
+            Fast &amp; Reliable<br /><span class="text-cream-200/80">Delivery</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3.5 py-3 sm:py-1 px-4">
+          <svg class="w-9 h-9 text-gold-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+          </svg>
+          <div class="text-sm font-medium leading-snug">
+            Secure Online<br /><span class="text-cream-200/80">Payment</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3.5 py-3 sm:py-1 px-4">
+          <svg class="w-9 h-9 text-gold-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1a9 9 0 00-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 00-9-9z"/>
+          </svg>
+          <div class="text-sm font-medium leading-snug">
+            Professional<br /><span class="text-cream-200/80">Support</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3.5 py-3 sm:py-1 px-4">
+          <svg class="w-9 h-9 text-gold-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <div class="text-sm font-medium leading-snug">
+            Custom Designs<br /><span class="text-cream-200/80">to Suit Your Space</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer" class="bg-espresso-900 text-cream-200 border-t border-white/10">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-11">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-3 space-y-3">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 64 56" class="w-12 h-11 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 25L32 5L60 25" stroke-width="2.8"/>
+              <path d="M10 22V48H54V22" stroke-width="2.2"/>
+              <rect x="17" y="30" width="30" height="10" rx="2.5" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M14 35C14 33 16 32 18 32V42H14V35Z" fill="currentColor"/>
+              <path d="M50 35C50 33 48 32 46 32V42H50V35Z" fill="currentColor"/>
+            </svg>
+            <div>
+              <div class="font-serif font-bold text-2xl text-gold-400 tracking-wide">NORVIK</div>
+              <div class="font-serif italic text-xs text-cream-200/85">Furniture &amp; Interiors</div>
+            </div>
+          </div>
+          <p class="text-xs text-cream-200/70 leading-relaxed max-w-xs">
+            NORVIK FURNITURE AND INTERIORS crafts timeless residential &amp; commercial furniture tailored for elegance, durability, and everyday comfort.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2">
+          <h3 class="font-semibold text-gold-400 text-sm mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-xs sm:text-[13px] text-cream-200/85">
+            <li><button type="button" onclick="resetFilters(); scrollToSection('home')" class="hover:text-gold-400 transition">Home</button></li>
+            <li><button type="button" onclick="scrollToSection('productsSection')" class="hover:text-gold-400 transition">Our Products</button></li>
+            <li><button type="button" onclick="openProjectsModal()" class="hover:text-gold-400 transition">Our Projects</button></li>
+            <li><button type="button" onclick="openAboutModal()" class="hover:text-gold-400 transition">About Us</button></li>
+            <li><button type="button" onclick="openContactModal()" class="hover:text-gold-400 transition">Contact Us</button></li>
+          </ul>
+        </div>
+
+        <!-- Our Products -->
+        <div class="lg:col-span-2">
+          <h3 class="font-semibold text-gold-400 text-sm mb-3">Our Products</h3>
+          <ul id="footerProductLinks" class="space-y-2 text-xs sm:text-[13px] text-cream-200/85">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Stay Connected & Newsletter -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="font-semibold text-gold-400 text-sm">Stay Connected</h3>
+          <p class="text-xs text-cream-200/80">Follow us for latest designs &amp; offers</p>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openContactModal()" aria-label="Facebook" class="w-7 h-7 rounded bg-[#1877F2] text-white flex items-center justify-center hover:opacity-90 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </button>
+            <button type="button" onclick="openContactModal()" aria-label="Instagram" class="w-7 h-7 rounded bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white flex items-center justify-center hover:opacity-90 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm4.25 3.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zm4.75-2.75a1 1 0 110 2 1 1 0 010-2z"/></svg>
+            </button>
+            <button type="button" onclick="openContactModal()" aria-label="TikTok" class="w-7 h-7 rounded bg-black text-white border border-white/15 flex items-center justify-center hover:opacity-90 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298 0 .593.046.877.136V9.4a6.33 6.33 0 00-.877-.061A6.34 6.34 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z"/></svg>
+            </button>
+            <button type="button" onclick="openContactModal()" aria-label="YouTube" class="w-7 h-7 rounded bg-[#FF0000] text-white flex items-center justify-center hover:opacity-90 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3.01 3.01 0 00-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3.01 3.01 0 002.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 002.12-2.13A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </button>
+          </div>
+
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex rounded-md overflow-hidden shadow">
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="Enter your email address"
+              class="w-full px-3 py-2 text-xs text-espresso-900 bg-white focus:outline-none"
+            />
+            <button type="submit" class="bg-gold-400 hover:bg-gold-500 text-espresso-950 font-semibold text-xs px-3.5 py-2 shrink-0 transition">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- WhatsApp CTA Card -->
+        <div class="lg:col-span-2 flex lg:justify-end">
+          <a
+            id="footerWhatsappLink"
+            href="https://wa.me/2347067194177?text=Hello%20Norvik%20Furniture%20%26%20Interiors%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+            target="_blank"
+            rel="noopener"
+            class="w-full lg:w-auto inline-flex items-center justify-between gap-3 bg-espresso-950 hover:bg-espresso-800 border border-gold-400/35 rounded-xl px-4 py-3.5 transition group shadow-lg"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full border-2 border-[#25D366] text-[#25D366] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.81 14.08c-.24.69-1.42 1.31-1.97 1.4-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.66-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.41z"/>
+                </svg>
+              </div>
+              <div class="text-xs leading-snug text-cream-100">
+                Chat with us<br />on <span class="font-semibold text-white">WhatsApp</span>
+              </div>
+            </div>
+            <span class="text-gold-400 group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="bg-espresso-950 border-t border-white/10">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-cream-200/75">
+        <div class="flex items-center gap-4">
+          <span>&copy; 2026 NORVIK FURNITURE AND INTERIORS. All rights reserved.</span>
+          <button type="button" onclick="openAdminAuthModal()" class="text-cream-200/50 hover:text-gold-400 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Admin Portal
+          </button>
+        </div>
+        <p id="footerSloganText" class="font-serif italic text-gold-300 text-sm">
+          Your Dream Home. Our Craftsmanship.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== HOVERING / FLOATING WHATSAPP ICON ==================== -->
+  <a
+    id="floatingWhatsappBtn"
+    href="https://wa.me/2347067194177?text=Hello%20Norvik%20Furniture%20%26%20Interiors%2C%20I%20would%20like%20assistance."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5"
+  >
+    <span class="hidden sm:inline-block opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 bg-espresso-950 text-cream-100 text-xs font-medium px-3 py-1.5 rounded-full shadow-lg border border-gold-400/30 whitespace-nowrap">
+      Chat with Norvik on WhatsApp
+    </span>
+    <span class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-2xl wa-float transition-transform group-hover:scale-110">
+      <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.81 14.08c-.24.69-1.42 1.31-1.97 1.4-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.66-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.41z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- ==================== SHOPPING CART SLIDE-OVER DRAWER ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream-50 shadow-2xl flex flex-col">
+      <div class="bg-espresso-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <h3 class="font-serif text-lg font-bold">Your Shopping Cart</h3>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="text-cream-200 hover:text-gold-400 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="cartFooter" class="border-t border-cream-300 bg-white p-5 space-y-3">
+        <div class="flex justify-between text-sm text-espresso-700">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-espresso-950">₦0</span>
+        </div>
+        <div class="flex justify-between text-xs text-espresso-700">
+          <span>Estimated Delivery</span>
+          <span id="cartDeliveryText" class="text-emerald-700 font-medium">Calculated at checkout</span>
+        </div>
+        <div class="pt-2 flex flex-col gap-2">
+          <button type="button" onclick="openCheckoutModal()" class="w-full bg-gold-400 hover:bg-gold-500 text-espresso-950 font-bold py-3 rounded-lg shadow transition">
+            Proceed to Checkout &rarr;
+          </button>
+          <button type="button" onclick="closeCartDrawer()" class="w-full text-xs text-espresso-700 hover:text-espresso-950 py-1.5">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DYNAMIC MODAL CONTAINER ==================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto">
+    <div id="modalContent" class="modal-fade relative w-full max-w-2xl bg-cream-50 rounded-2xl shadow-2xl border border-cream-300 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE & DEFAULT DATA
+    // =========================================================================
+    const STORAGE_KEY = 'norvik_furniture_store_v1';
+    const CART_STORAGE_KEY = 'norvik_cart_v1';
+    const ADMIN_PASSWORD = 'Noono';
+    const memoryStorage = {};
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      memoryStorage[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#2C1B11"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#E5BA73" font-family="Georgia, serif" font-size="34" font-weight="bold">NORVIK</text>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#FAF6F0" font-family="Georgia, serif" font-style="italic" font-size="18">Furniture &amp; Interiors</text>
+      </svg>
+    `);
+
+    const DEFAULT_DATA = {
+      siteConfig: {
+        brandName: 'NORVIK',
+        subBrand: 'Furniture & Interiors',
+        phone: '+234 706 719 4177',
+        whatsapp: '2347067194177',
+        hours: 'Mon – Sat: 8am – 7pm',
+        slogan: 'Crafting Comfort. Inspiring Living.',
+        footerSlogan: 'Your Dream Home. Our Craftsmanship.',
+        address: 'Plot 14, Lekki-Epe Expressway, Victoria Island / Lekki Phase 1, Lagos, Nigeria',
+        email: 'hello@norvikinteriors.com',
+        heroSlides: [
+          {
+            title: 'Premium Furniture<br />for a <span class="italic text-gold-300 font-semibold">Stylish</span> Living',
+            subtitle: 'Beautifully crafted sofas, beds, kitchen cabinets and more – designed for your comfort.',
+            image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80'
+          },
+          {
+            title: 'Bespoke Interiors<br />Tailored for <span class="italic text-gold-300 font-semibold">Elegance</span>',
+            subtitle: 'Hand-built Nigerian hardwood frames, Italian upholstery fabrics, and timeless architectural finishes.',
+            image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80'
+          },
+          {
+            title: 'Luxury Kitchens &amp;<br /><span class="italic text-gold-300 font-semibold">Master</span> Bedrooms',
+            subtitle: 'Precision cabinetry, soft-close hardware, and custom wardrobes crafted to fit your exact space.',
+            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80'
+          }
+        ],
+        craftsmanshipTitle: 'Our Craftsmanship',
+        craftsmanshipDesc: 'From our workshop to your home, experience the fine quality of our handwork.',
+        craftsmanshipImages: [
+          {
+            title: 'Precision Hardwood Joinery',
+            image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Master Upholstery Finishing',
+            image: 'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Bespoke Kitchen Installation',
+            image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Turnkey Living Room Styling',
+            image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
+          }
+        ]
+      },
+      categories: [
+        {
+          id: 'sofas',
+          name: 'Sofas & Chairs',
+          image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'beds',
+          name: 'Beds & Bed Frames',
+          image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'kitchen',
+          name: 'Kitchen Cabinets',
+          image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'dining',
+          name: 'Dining Furniture',
+          image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'wardrobes',
+          name: 'Wardrobes',
+          image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'office',
+          name: 'Office Furniture',
+          image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80'
+        }
+      ],
+      products: [
+        {
+          id: 'p1',
+          name: 'Luxury 3-Seater Sofa',
+          category: 'sofas',
+          price: 450000,
+          featured: true,
+          dimensions: '230cm (W) × 95cm (D) × 82cm (H)',
+          material: 'Kiln-dried hardwood frame, high-density foam, stain-resistant linen fabric',
+          description: 'Handcrafted Norvik signature 3-seater sofa featuring deep plush cushions, solid wood legs, and timeless channel-tufted elegance.',
+          image: 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p2',
+          name: 'Modern Bed Frame',
+          category: 'beds',
+          price: 380000,
+          featured: true,
+          dimensions: 'King Size (6ft × 6ft) / Queen Available',
+          material: 'Solid Mahogany base, soft-touch velvet upholstery, orthopedic slats',
+          description: 'Low-profile architectural bed frame with a padded headboard designed for luxurious hotel-grade rest in your master suite.',
+          image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p3',
+          name: 'Fitted Kitchen Cabinet',
+          category: 'kitchen',
+          price: 650000,
+          featured: true,
+          dimensions: 'Custom L-Shape / U-Shape / Island',
+          material: 'Moisture-resistant HDF, Blum soft-close hinges, quartz countertop ready',
+          description: 'Complete modular fitted kitchen cabinetry with sleek matte woodgrain doors, under-cabinet LED channels, and deep pantry pull-outs.',
+          image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p4',
+          name: 'Elegant Dining Set',
+          category: 'dining',
+          price: 520000,
+          featured: true,
+          dimensions: '6-Seater Table (180cm × 95cm) + 6 Chairs',
+          material: 'Natural Teak veneer top, solid hardwood legs, suede-upholstered chairs',
+          description: 'Warm modern dining ensemble built for memorable family gatherings and dinner hosting, complete with six ergonomic padded dining chairs.',
+          image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p5',
+          name: 'Royal L-Shape Sectional',
+          category: 'sofas',
+          price: 780000,
+          featured: false,
+          dimensions: '310cm × 190cm Chaise',
+          material: 'Seasoned Iroko frame, Turkish velvet upholstery, feather-blend cushions',
+          description: 'Spacious corner sectional sofa designed for contemporary open-plan living rooms, available in custom left or right chaise orientation.',
+          image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p6',
+          name: 'Glass-Door Master Wardrobe',
+          category: 'wardrobes',
+          price: 590000,
+          featured: false,
+          dimensions: '240cm (W) × 220cm (H) × 60cm (D)',
+          material: 'Walnut laminate, tinted tempered glass doors, motion sensor LEDs',
+          description: 'Floor-to-ceiling boutique wardrobe featuring soft-close drawers, velvet jewelry organizer, and illuminated hanging bays.',
+          image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p7',
+          name: 'Executive Office Desk Set',
+          category: 'office',
+          price: 340000,
+          featured: false,
+          dimensions: '160cm × 80cm Desk + Ergonomic Chair',
+          material: 'Scratch-resistant oak finish, powder-coated steel frame, cable grommets',
+          description: 'Sleek executive workstation with side return storage and breathable mesh ergonomic chair for productive home or corporate offices.',
+          image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'p8',
+          name: 'Velvet Accent Lounge Chair',
+          category: 'sofas',
+          price: 195000,
+          featured: false,
+          dimensions: '78cm (W) × 80cm (D) × 76cm (H)',
+          material: 'Brushed brass legs, plush boucle/velvet upholstery',
+          description: 'Sculpted reading and lounge armchair that adds instant warmth and sophistication to bedrooms, lounges, or reception spaces.',
+          image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      projects: [
+        {
+          id: 'proj1',
+          title: 'Ikoyi Penthouse Full Furnishing',
+          location: 'Ikoyi, Lagos',
+          category: 'Residential Interior',
+          image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+          summary: 'Custom L-shaped living room sofa, fluted walnut TV media wall, and 8-seater marble dining room installation.'
+        },
+        {
+          id: 'proj2',
+          title: 'Lekki Phase 1 Contemporary Kitchen',
+          location: 'Lekki, Lagos',
+          category: 'Kitchen Cabinetry',
+          image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80',
+          summary: 'Bespoke matte espresso & warm oak kitchen island with integrated appliances and concealed pantry.'
+        },
+        {
+          id: 'proj3',
+          title: 'Maitama Luxury Villa Bedrooms',
+          location: 'Abuja',
+          category: 'Beds & Wardrobes',
+          image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80',
+          summary: 'Four bespoke upholstered king bed frames paired with walk-in glass-front wardrobes.'
+        },
+        {
+          id: 'proj4',
+          title: 'Victoria Island Executive Suite',
+          location: 'Victoria Island, Lagos',
+          category: 'Corporate Office',
+          image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80',
+          summary: 'Boardroom tables, executive desks, acoustic wall paneling, and reception lounge seating.'
+        }
+      ],
+      orders: [],
+      customRequests: [],
+      subscribers: []
+    };
+
+    let store = loadStore();
+    let cart = loadCart();
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let currentSlide = 0;
+    let slideInterval = null;
+    let isAdminAuthenticated = false;
+    let currentAdminTab = 'products';
+
+    function loadStore() {
+      try {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (!raw) return deepClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...deepClone(DEFAULT_DATA),
+          ...parsed,
+          siteConfig: { ...deepClone(DEFAULT_DATA.siteConfig), ...(parsed.siteConfig || {}) }
+        };
+      } catch (e) {
+        return deepClone(DEFAULT_DATA);
+      }
+    }
+
+    function loadCart() {
+      try {
+        const raw = safeGetStorage(CART_STORAGE_KEY);
+        const parsed = JSON.parse(raw || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStore() {
+      const ok = safeSetStorage(STORAGE_KEY, JSON.stringify(store));
+      if (!ok) {
+        showToast('Preview storage is restricted or full; changes stay active in this session.', 'info');
+      }
+    }
+
+    function saveCart() {
+      safeSetStorage(CART_STORAGE_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    // =========================================================================
+    // 2. HELPERS & UI UTILITIES
+    // =========================================================================
+    function formatNaira(amount) {
+      return '₦' + Number(amount || 0).toLocaleString('en-NG');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function imgFallback(img) {
+      img.onerror = null;
+      img.src = FALLBACK_IMG;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error'
+        ? 'bg-red-700 border-red-400'
+        : type === 'info'
+          ? 'bg-espresso-900 border-gold-400'
+          : 'bg-espresso-950 border-gold-400';
+
+      el.className = `pointer-events-auto ${bg} text-cream-100 border px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 max-w-xs modal-fade`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-300' : 'bg-gold-400'} shrink-0"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    }
+
+    function setActiveNav(key) {
+      document.querySelectorAll('.nav-pill').forEach(el => {
+        if (el.dataset.nav === key) {
+          el.classList.add('bg-gold-400', 'text-espresso-950', 'font-semibold');
+          el.classList.remove('text-cream-100');
+        } else {
+          el.classList.remove('bg-gold-400', 'text-espresso-950', 'font-semibold');
+          el.classList.add('text-cream-100');
+        }
+      });
+    }
+
+    function compressImageFile(file, maxWidth = 900) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 3. RENDER SITE SECTIONS
+    // =========================================================================
+    function renderAll() {
+      renderSiteConfig();
+      renderHero();
+      renderCategories();
+      renderCraftsmanship();
+      renderProducts();
+      updateCartBadge();
+    }
+
+    function renderSiteConfig() {
+      const cfg = store.siteConfig;
+      const cleanPhone = (cfg.phone || '+2347067194177').replace(/[^+\d]/g, '');
+      const waDigits = (cfg.whatsapp || '2347067194177').replace(/\D/g, '');
+
+      document.getElementById('topPhoneText').textContent = cfg.phone;
+      document.getElementById('topPhoneLink').href = `tel:${cleanPhone}`;
+      document.getElementById('topHoursText').textContent = cfg.hours;
+      document.getElementById('topSloganText').textContent = cfg.slogan;
+      document.getElementById('footerSloganText').textContent = cfg.footerSlogan;
+
+      const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hello NORVIK FURNITURE AND INTERIORS, I would like to make an inquiry.')}`;
+      document.getElementById('footerWhatsappLink').href = waUrl;
+      document.getElementById('floatingWhatsappBtn').href = waUrl;
+    }
+
+    function renderHero() {
+      const slides = store.siteConfig.heroSlides || [];
+      if (!slides.length) return;
+      if (currentSlide >= slides.length) currentSlide = 0;
+
+      const slide = slides[currentSlide];
+      const img = document.getElementById('heroSlideImage');
+      img.src = slide.image;
+      img.onerror = () => imgFallback(img);
+
+      document.getElementById('heroTitle').innerHTML = slide.title;
+      document.getElementById('heroSubtitle').textContent = slide.subtitle;
+
+      const dotsContainer = document.getElementById('heroDots');
+      dotsContainer.innerHTML = slides.map((_, idx) => `
+        <button
+          type="button"
+          onclick="goToSlide(${idx})"
+          aria-label="Slide ${idx + 1}"
+          class="h-2.5 rounded-full transition-all ${idx === currentSlide ? 'w-7 bg-gold-400' : 'w-2.5 bg-white/55 hover:bg-white'}"
+        ></button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      renderHero();
+      startHeroAutoplay();
+    }
+
+    function startHeroAutoplay() {
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        const len = (store.siteConfig.heroSlides || []).length;
+        if (len > 1) {
+          currentSlide = (currentSlide + 1) % len;
+          renderHero();
+        }
+      }, 6500);
+    }
+
+    function renderCategories() {
+      const cats = store.categories;
+
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = cats.map(cat => `
+        <button
+          type="button"
+          onclick="selectCategory('${escapeHtml(cat.id)}', true)"
+          class="group text-left rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-espresso-800 border border-cream-300 flex flex-col"
+        >
+          <div class="w-full h-32 sm:h-36 overflow-hidden bg-espresso-900">
+            <img
+              src="${escapeHtml(cat.image)}"
+              alt="${escapeHtml(cat.name)}"
+              onerror="imgFallback(this)"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="bg-espresso-800 group-hover:bg-espresso-950 text-cream-100 px-3 py-2.5 text-center text-xs sm:text-[13px] font-medium flex items-center justify-center gap-1.5 transition">
+            <span class="truncate">${escapeHtml(cat.name)}</span>
+            <span class="text-gold-400 group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </button>
+      `).join('');
+
+      const navDropdown = document.getElementById('navCategoryDropdown');
+      navDropdown.innerHTML = `
+        <button type="button" onclick="selectCategory('all', true)" class="w-full text-left px-4 py-2 hover:bg-espresso-800 text-gold-300 font-medium border-b border-white/10">
+          All Furniture
+        </button>
+        ${cats.map(cat => `
+          <button type="button" onclick="selectCategory('${escapeHtml(cat.id)}', true)" class="w-full text-left px-4 py-2 hover:bg-espresso-800 text-cream-100 hover:text-gold-400 transition">
+            ${escapeHtml(cat.name)}
+          </button>
+        `).join('')}
+      `;
+
+      const footerList = document.getElementById('footerProductLinks');
+      footerList.innerHTML = cats.slice(0, 5).map(cat => `
+        <li>
+          <button type="button" onclick="selectCategory('${escapeHtml(cat.id)}', true)" class="hover:text-gold-400 transition text-left">
+            ${escapeHtml(cat.name)}
+          </button>
+        </li>
+      `).join('');
+
+      const pills = document.getElementById('categoryFilterPills');
+      pills.innerHTML = `
+        <button
+          type="button"
+          onclick="selectCategory('all', false)"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${activeCategory === 'all' ? 'bg-espresso-900 text-gold-300 shadow' : 'bg-white text-espresso-800 border border-cream-300 hover:border-gold-400'}"
+        >
+          All Collection
+        </button>
+        ${cats.map(cat => `
+          <button
+            type="button"
+            onclick="selectCategory('${escapeHtml(cat.id)}', false)"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${activeCategory === cat.id ? 'bg-espresso-900 text-gold-300 shadow' : 'bg-white text-espresso-800 border border-cream-300 hover:border-gold-400'}"
+          >
+            ${escapeHtml(cat.name)}
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function renderCraftsmanship() {
+      const cfg = store.siteConfig;
+      document.getElementById('craftTitle').textContent = cfg.craftsmanshipTitle;
+      document.getElementById('craftDesc').textContent = cfg.craftsmanshipDesc;
+
+      const grid = document.getElementById('craftGalleryGrid');
+      grid.innerHTML = (cfg.craftsmanshipImages || []).map(item => `
+        <div onclick="openProjectsModal()" class="group relative h-44 sm:h-48 lg:h-52 rounded-xl overflow-hidden shadow-md cursor-pointer bg-espresso-900">
+          <img
+            src="${escapeHtml(item.image)}"
+            alt="${escapeHtml(item.title)}"
+            onerror="imgFallback(this)"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+            <span class="text-xs font-medium text-gold-300">${escapeHtml(item.title)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectCategory(catId, shouldScroll) {
+      activeCategory = catId;
+      renderCategories();
+      renderProducts();
+      if (shouldScroll) scrollToSection('productsSection');
+    }
+
+    function liveSearchProducts(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('desktopSearchInput').value = val;
+      document.getElementById('mobileSearchInput').value = val;
+      renderProducts();
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      scrollToSection('productsSection');
+    }
+
+    function resetFilters() {
+      activeCategory = 'all';
+      searchQuery = '';
+      document.getElementById('desktopSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const sortMode = document.getElementById('sortProductsSelect').value;
+      let filtered = store.products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchSearch = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          (p.description || '').toLowerCase().includes(searchQuery) ||
+          (p.category || '').toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (sortMode === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortMode === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortMode === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+
+      const titleEl = document.getElementById('productsSectionTitle');
+      if (searchQuery) {
+        titleEl.textContent = `Search Results for "${searchQuery}"`;
+      } else if (activeCategory !== 'all') {
+        const catObj = store.categories.find(c => c.id === activeCategory);
+        titleEl.textContent = catObj ? catObj.name : 'Our Products';
+      } else {
+        titleEl.textContent = 'Featured Products';
+      }
+
+      document.getElementById('productResultCount').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      const grid = document.getElementById('productsGrid');
+      const empty = document.getElementById('productsEmptyState');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="group bg-white rounded-xl border border-cream-300 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+          <div onclick="openProductModal('${escapeHtml(product.id)}')" class="relative h-52 sm:h-56 bg-cream-200 overflow-hidden cursor-pointer">
+            <img
+              src="${escapeHtml(product.image)}"
+              alt="${escapeHtml(product.name)}"
+              onerror="imgFallback(this)"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            ${product.featured ? `<span class="absolute top-2.5 left-2.5 bg-espresso-900/85 text-gold-300 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">Featured</span>` : ''}
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 right-2.5 bg-white/90 text-espresso-900 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow">
+              Quick View
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <h3 onclick="openProductModal('${escapeHtml(product.id)}')" class="font-serif font-bold text-[16px] text-espresso-900 text-center cursor-pointer hover:text-gold-600 transition line-clamp-1">
+              ${escapeHtml(product.name)}
+            </h3>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-cream-200">
+              <span class="font-bold text-[17px] text-espresso-950">${formatNaira(product.price)}</span>
+              <button
+                type="button"
+                onclick="addToCart('${escapeHtml(product.id)}')"
+                class="inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-500 text-espresso-950 font-semibold text-xs px-3 py-2 rounded-md shadow-sm transition active:scale-95"
+              >
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. CART & CHECKOUT SYSTEM
+    // =========================================================================
+    function addToCart(productId, qty = 1) {
+      const product = store.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ productId, qty });
+      }
+      saveCart();
+      showToast(`"${product.name}" added to cart!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(c => c.productId === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.productId !== productId);
+      }
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.productId !== productId);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalQty;
+    }
+
+    function getCartDetails() {
+      let subtotal = 0;
+      const items = cart.map(c => {
+        const product = store.products.find(p => p.id === c.productId);
+        if (!product) return null;
+        const lineTotal = product.price * c.qty;
+        subtotal += lineTotal;
+        return { ...product, qty: c.qty, lineTotal };
+      }).filter(Boolean);
+      return { items, subtotal };
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const { items, subtotal } = getCartDetails();
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-cream-200 text-espresso-700 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <p class="font-serif text-lg font-bold text-espresso-900">Your cart is empty</p>
+            <p class="text-xs text-espresso-700">Explore our handcrafted sofas, beds, and kitchen cabinets.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      document.getElementById('cartSubtotal').textContent = formatNaira(subtotal);
+
+      container.innerHTML = items.map(item => `
+        <div class="flex gap-3 bg-white p-3 rounded-xl border border-cream-300 shadow-sm">
+          <img src="${escapeHtml(item.image)}" onerror="imgFallback(this)" class="w-20 h-20 object-cover rounded-lg shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="font-serif font-bold text-sm text-espresso-900 truncate">${escapeHtml(item.name)}</h4>
+              <button type="button" onclick="removeFromCart('${escapeHtml(item.id)}')" class="text-xs text-red-600 hover:underline shrink-0">Remove</button>
+            </div>
+            <p class="text-xs text-espresso-700 mt-0.5">${formatNaira(item.price)} each</p>
+            <div class="mt-2.5 flex items-center justify-between">
+              <div class="inline-flex items-center border border-cream-300 rounded-md overflow-hidden">
+                <button type="button" onclick="updateCartQty('${escapeHtml(item.id)}', -1)" class="px-2.5 py-0.5 bg-cream-100 hover:bg-cream-200 font-bold text-sm">-</button>
+                <span class="px-3 text-xs font-semibold">${item.qty}</span>
+                <button type="button" onclick="updateCartQty('${escapeHtml(item.id)}', 1)" class="px-2.5 py-0.5 bg-cream-100 hover:bg-cream-200 font-bold text-sm">+</button>
+              </div>
+              <span class="font-bold text-sm text-espresso-950">${formatNaira(item.lineTotal)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. MODALS (PRODUCT, CHECKOUT, TRACK ORDER, CUSTOM ORDER, PROJECTS, ABOUT, CONTACT)
+    // =========================================================================
+    function openModal(html, maxWidthClass = 'max-w-2xl') {
+      const overlay = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.className = `modal-fade relative w-full ${maxWidthClass} bg-cream-50 rounded-2xl shadow-2xl border border-cream-300 overflow-hidden my-auto max-h-[92vh] flex flex-col`;
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeCartDrawer();
+      }
+    });
+
+    function openProductModal(productId) {
+      const p = store.products.find(item => item.id === productId);
+      if (!p) return;
+      const cat = store.categories.find(c => c.id === p.category)?.name || 'Furniture';
+      const waDigits = (store.siteConfig.whatsapp || '2347067194177').replace(/\D/g, '');
+      const waMsg = encodeURIComponent(`Hello Norvik Furniture & Interiors, I am interested in "${p.name}" priced at ${formatNaira(p.price)}.`);
+
+      openModal(`
+        <div class="overflow-y-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="h-64 md:h-full min-h-[280px] bg-espresso-900">
+              <img src="${escapeHtml(p.image)}" onerror="imgFallback(this)" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-gold-600 font-bold">${escapeHtml(cat)}</span>
+                  <h3 class="font-serif text-2xl font-bold text-espresso-950 mt-0.5">${escapeHtml(p.name)}</h3>
+                </div>
+                <button type="button" onclick="closeModal()" class="text-2xl text-espresso-700 hover:text-espresso-950 leading-none">&times;</button>
+              </div>
+
+              <div class="text-2xl font-bold text-espresso-900">${formatNaira(p.price)}</div>
+              <p class="text-sm text-espresso-700 leading-relaxed">${escapeHtml(p.description)}</p>
+
+    

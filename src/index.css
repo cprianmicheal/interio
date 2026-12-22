@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Storefront Light Luxury Palette */
+  --color-warm-cream: #FAF5ED;
+  --color-ivory: #FFFDF8;
+  --color-dark-brown: #2D1C12;
+  --color-taupe: #6E5849;
+  --color-taupe-soft: #7A6555;
+  --color-caramel: #D19A4A;
+  --color-caramel-dark: #B57C2E;
+  --color-light-beige: #E5D9C8;
+
+  /* Supporting Tokens (including Admin Portal Console) */
+  --color-onyx-950: #1D120B;
+  --color-onyx-900: #2D1C12;
+  --color-onyx-800: #3E281B;
+  --color-onyx-600: #6E5849;
+  --color-onyx-400: #7A6555;
+
+  --color-cocoa-950: #1E110B;
+  --color-cocoa-900: #2D1C12;
+  --color-cocoa-800: #3A2418;
+  --color-cocoa-700: #4A2E20;
+  --color-cocoa-600: #6E5849;
+
+  --color-gallery-50: #FFFDF8;
+  --color-gallery-100: #FAF5ED;
+  --color-gallery-200: #F2E9DB;
+  --color-gallery-300: #E5D9C8;
+
+  --color-gold-300: #E5B973;
+  --color-gold-400: #D19A4A;
+  --color-gold-500: #D19A4A;
+  --color-gold-600: #B57C2E;
+
+  --color-cream-100: #FFFDF8;
+  --color-cream-200: #FAF5ED;
+  --color-cream-300: #E5D9C8;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #FAF5ED;
+  color: #2D1C12;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF5ED;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D19A4A;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B57C2E;
+}
+
+.modal-fade {
+  animation: fadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px) scale(0.988); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.arrivals-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.arrivals-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 253, 248, 0.28);
+  border-radius: 9999px;
+}
+
+.arrivals-scroll::-webkit-scrollbar-thumb {
+  background: rgba(209, 154, 74, 0.78);
+  border-radius: 9999px;
+}
+
+.arrivals-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B57C2E;
+}
