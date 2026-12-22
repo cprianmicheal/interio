@@ -28,7 +28,17 @@ const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 let localClaimedAdminHash: string | null = null;
 
 function getSessionSecret(): string {
-  return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SESSION_SECRET;
+  const explicit = process.env.SESSION_SECRET?.trim();
+  if (explicit) return explicit;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || '';
+  const adminPass = process.env.ADMIN_PASSWORD?.trim() || '';
+  if (serviceKey || adminPass) {
+    return crypto
+      .createHmac('sha256', `${serviceKey}:${adminPass}`)
+      .update('norvik-session-token-v1')
+      .digest('hex');
+  }
+  return EPHEMERAL_SESSION_SECRET;
 }
 
 export function getSupabaseClient(): SupabaseClient | null {
