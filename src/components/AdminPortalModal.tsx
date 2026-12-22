@@ -50,12 +50,18 @@ import {
   LUXURY_INTERIOR_CATEGORIES,
 } from '../data/defaultData';
 import { sanitizeExternalUrl } from '../utils/security';
-import { claimAdminPasscode, fetchAdminStatus, loginAdminPasscode } from '../utils/api';
+import {
+  claimAdminPasscode,
+  fetchAdminStatus,
+  loginAdminPasscode,
+  uploadAdminImage,
+} from '../utils/api';
 
 interface AdminPortalModalProps {
   isOpen: boolean;
   isAuthenticated: boolean;
   supabaseReady?: boolean;
+  adminToken?: string | null;
   store: StoreData;
   onAuthenticate: (token: string) => void;
   onLogout?: () => void;
@@ -84,6 +90,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   isOpen,
   isAuthenticated,
   supabaseReady = false,
+  adminToken = null,
   store,
   onAuthenticate,
   onLogout,
@@ -153,6 +160,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   const [pFeatured, setPFeatured] = useState(true);
   const [pSections, setPSections] = useState<ProductSection[]>(['new-arrivals', 'all-products']);
   const [isDraggingImage, setIsDraggingImage] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [draggedProductId, setDraggedProductId] = useState<string | null>(null);
   const [dragOverSection, setDragOverSection] = useState<ProductSection | null>(null);
 
@@ -479,34 +487,114 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
     );
   };
 
+  const uploadCompressedImageToBackend = async (
+    dataUrl: string,
+    fileName: string,
+    folder: 'products' | 'categories' | 'projects'
+  ): Promise<{ url: string; uploadedToCloud: boolean }> => {
+    if (supabaseReady && adminToken) {
+      const res = await uploadAdminImage({ dataUrl, fileName, folder }, adminToken);
+      return { url: res.url, uploadedToCloud: true };
+    }
+    return { url: dataUrl, uploadedToCloud: false };
+  };
+
   const processDroppedImageFile = async (file: File, targetSection?: ProductSection) => {
     if (!file.type.startsWith('image/')) {
       onShowToast('Please drop an image file (JPG, PNG, WebP)', 'error');
       return;
     }
+    setUploadingImage(true);
     try {
-      const dataUrl = await compressImageFile(file, 900);
+      const dataUrl = await compressImageFile(file, 1000);
+      let finalUrl = dataUrl;
+      let uploadedToCloud = false;
+      try {
+        const uploaded = await uploadCompressedImageToBackend(dataUrl, file.name, 'products');
+        finalUrl = uploaded.url;
+        uploadedToCloud = uploaded.uploadedToCloud;
+      } catch (err) {
+        onShowToast(
+          err instanceof Error
+            ? `Backend image upload failed (${err.message}). Using local preview for now.`
+            : 'Backend image upload failed. Using local preview for now.',
+          'error'
+        );
+      }
+
       if (targetSection) {
         startNewProduct(Array.from(new Set<ProductSection>([targetSection, 'all-products'])));
-        setPImage(dataUrl);
+        setPImage(finalUrl);
         setPName(file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '));
-        onShowToast(`Photo dropped into ${SECTION_META.find((s) => s.id === targetSection)?.label}! Set price & save.`);
+        onShowToast(
+          uploadedToCloud
+            ? `Uploaded to Supabase Storage & placed in ${SECTION_META.find((s) => s.id === targetSection)?.label}!`
+            : `Photo dropped into ${SECTION_META.find((s) => s.id === targetSection)?.label}! Connect Supabase to sync globally.`,
+          uploadedToCloud ? 'success' : 'info'
+        );
       } else {
-        setPImage(dataUrl);
-        onShowToast('Product photo uploaded');
+        setPImage(finalUrl);
+        if (uploadedToCloud) {
+          onShowToast('Product photo uploaded to Supabase Storage!');
+        } else if (!supabaseReady) {
+          onShowToast('Photo loaded locally. Connect Supabase so it shows globally on your deployed site.', 'info');
+        }
       }
     } catch {
       onShowToast('Could not process dropped image', 'error');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const handleSingleAssetUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    folder: 'categories' | 'projects',
+    onDone: (url: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      onShowToast('Please choose an image file (JPG, PNG, WebP)', 'error');
+      return;
+    }
+    setUploadingImage(true);
+    try {
+      const dataUrl = await compressImageFile(file, 1000);
+      try {
+        const uploaded = await uploadCompressedImageToBackend(dataUrl, file.name, folder);
+        onDone(uploaded.url);
+        onShowToast(
+          uploaded.uploadedToCloud
+            ? 'Image uploaded to Supabase Storage!'
+            : 'Image loaded locally. Connect Supabase to sync globally.',
+          uploaded.uploadedToCloud ? 'success' : 'info'
+        );
+      } catch (err) {
+        onDone(dataUrl);
+        onShowToast(
+          err instanceof Error
+            ? `Backend upload failed (${err.message}). Using local preview.`
+            : 'Backend upload failed. Using local preview.',
+          'error'
+        );
+      }
+    } catch {
+      onShowToast('Could not process image file', 'error');
+    } finally {
+      setUploadingImage(false);
     }
   };
 
   const handleProductImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     await processDroppedImageFile(file);
   };
 
-  const handleSaveProduct = (e: React.FormEvent) => {
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     const numericPrice = Number(pPrice) || 0;
     if (!pName.trim() || numericPrice <= 0) {
@@ -519,6 +607,29 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       onShowToast('Please select a category for this product', 'error');
       return;
     }
+
+    let finalImageUrl = pImage.trim() || FALLBACK_IMG;
+    if (finalImageUrl.startsWith('data:image/') && supabaseReady && adminToken) {
+      setUploadingImage(true);
+      try {
+        const uploaded = await uploadCompressedImageToBackend(
+          finalImageUrl,
+          pName.trim() || 'product',
+          'products'
+        );
+        finalImageUrl = uploaded.url;
+      } catch (err) {
+        onShowToast(
+          err instanceof Error
+            ? `Image upload failed (${err.message}). Saving product with inline image.`
+            : 'Image upload failed. Saving product with inline image.',
+          'error'
+        );
+      } finally {
+        setUploadingImage(false);
+      }
+    }
+
     const nextCategories = store.categories.some((c) => c.id === chosenCat.id)
       ? store.categories
       : [...store.categories, chosenCat];
@@ -534,7 +645,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       dimensions: pDimensions.trim() || 'Standard / Customisable',
       material: pMaterial.trim() || 'Kiln-dried Nigerian hardwood',
       description: pDescription.trim() || 'Handcrafted by Norvik Furniture & Interiors.',
-      image: pImage.trim() || FALLBACK_IMG,
+      image: finalImageUrl,
     };
 
     const nextProducts = editingProductId
@@ -1326,18 +1437,23 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         )}
                         <div>
                           <div className="font-bold text-slate-900 text-xs sm:text-sm">
-                            Drag &amp; Drop Product Photo Here
+                            {uploadingImage
+                              ? 'Uploading image to backend...'
+                              : 'Drag & Drop Product Photo Here'}
                           </div>
                           <p className="text-[11px] text-slate-500 mt-0.5">
-                            Drop any JPG, PNG, or WebP furniture image from your device, or choose a file / paste URL below.
+                            {supabaseReady
+                              ? 'Uploads directly to Supabase Storage so photos appear globally on your deployed website.'
+                              : 'Local preview mode: connect Supabase so uploaded photos sync to your deployed website.'}
                           </p>
                         </div>
                       </div>
-                      <label className="cursor-pointer bg-[#0F172A] hover:bg-gold-500 hover:text-onyx-900 text-white px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition shrink-0">
-                        Browse Image
+                      <label className={`cursor-pointer bg-[#0F172A] hover:bg-gold-500 hover:text-onyx-900 text-white px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition shrink-0 ${uploadingImage ? 'opacity-60 pointer-events-none' : ''}`}>
+                        {uploadingImage ? 'Uploading...' : 'Browse Image'}
                         <input
                           type="file"
                           accept="image/*"
+                          disabled={uploadingImage}
                           onChange={handleProductImageUpload}
                           className="hidden"
                         />
@@ -1731,12 +1847,24 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-slate-700 mb-1">Cover Image URL</label>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block font-semibold text-slate-700">Cover Image</label>
+                        <label className={`cursor-pointer text-[11px] font-semibold text-amber-700 hover:underline ${uploadingImage ? 'opacity-60 pointer-events-none' : ''}`}>
+                          {uploadingImage ? 'Uploading...' : '+ Upload Photo'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={uploadingImage}
+                            onChange={(e) => handleSingleAssetUpload(e, 'categories', setCImage)}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
                       <input
                         type="text"
                         value={cImage}
                         onChange={(e) => setCImage(e.target.value)}
-                        placeholder="https://..."
+                        placeholder="https://... or click + Upload Photo"
                         className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#1E3F39]"
                       />
                     </div>
@@ -2444,13 +2572,28 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     placeholder="Category"
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg"
                   />
-                  <input
-                    type="text"
-                    value={projImage}
-                    onChange={(e) => setProjImage(e.target.value)}
-                    placeholder="Image URL"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg"
-                  />
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-slate-700">Project Photo</span>
+                      <label className={`cursor-pointer text-[11px] font-semibold text-amber-700 hover:underline ${uploadingImage ? 'opacity-60 pointer-events-none' : ''}`}>
+                        {uploadingImage ? 'Uploading...' : '+ Upload Photo'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={uploadingImage}
+                          onChange={(e) => handleSingleAssetUpload(e, 'projects', setProjImage)}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                    <input
+                      type="text"
+                      value={projImage}
+                      onChange={(e) => setProjImage(e.target.value)}
+                      placeholder="Image URL or click + Upload Photo"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                    />
+                  </div>
                   <textarea
                     rows={3}
                     value={projSummary}

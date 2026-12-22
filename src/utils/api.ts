@@ -192,6 +192,24 @@ export function saveAdminStore(store: StoreData, adminToken: string): Promise<{ 
   );
 }
 
+export function uploadAdminImage(
+  payload: {
+    dataUrl: string;
+    fileName?: string;
+    folder?: 'products' | 'categories' | 'projects';
+  },
+  adminToken: string
+): Promise<{ url: string; storage: 'supabase' }> {
+  return requestJson(
+    '/api/admin/upload-image',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+    adminToken
+  );
+}
+
 export function resetAdminStoreRemote(adminToken: string): Promise<{ ok: boolean }> {
   return requestJson('/api/admin/reset', { method: 'POST' }, adminToken);
 }

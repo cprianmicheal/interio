@@ -1518,6 +1518,7 @@ export default function App() {
         isOpen={modal.type === 'admin'}
         isAuthenticated={Boolean(isAdminAuthenticated && adminToken)}
         supabaseReady={supabaseReady}
+        adminToken={adminToken}
         store={store}
         onAuthenticate={async (token) => {
           setAdminToken(token);

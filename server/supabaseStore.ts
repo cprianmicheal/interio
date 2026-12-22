@@ -1190,6 +1190,77 @@ export async function handleApiRequest(
         return { status: 401, data: { error: 'Administrator authentication required.' } };
       }
 
+      if (method === 'POST' && path === '/api/admin/upload-image') {
+        const dataUrl = String(body?.dataUrl || '').trim();
+        const match = /^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=\s]+)$/i.exec(dataUrl);
+        if (!match) {
+          return {
+            status: 400,
+            data: { error: 'Only JPG, PNG, or WebP images can be uploaded.' },
+          };
+        }
+        const rawMime = match[1].toLowerCase();
+        const contentType = rawMime === 'image/jpg' ? 'image/jpeg' : rawMime;
+        const ext = contentType === 'image/png' ? 'png' : contentType === 'image/webp' ? 'webp' : 'jpg';
+        const base64Clean = match[2].replace(/\s+/g, '');
+        const buffer = Buffer.from(base64Clean, 'base64');
+        if (!buffer.length || buffer.length > 4 * 1024 * 1024) {
+          return {
+            status: 413,
+            data: { error: 'Image must be smaller than 4 MB after compression.' },
+          };
+        }
+
+        const rawFolder = String(body?.folder || 'products').toLowerCase();
+        const folder =
+          rawFolder === 'categories' || rawFolder === 'projects' ? rawFolder : 'products';
+        const bucket = 'norvik-media';
+
+        const { data: bucketInfo, error: bucketErr } = await sb.storage.getBucket(bucket);
+        if (bucketErr || !bucketInfo) {
+          const { error: createErr } = await sb.storage.createBucket(bucket, {
+            public: true,
+            fileSizeLimit: 4 * 1024 * 1024,
+            allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+          });
+          if (createErr && !/already exists/i.test(String(createErr.message || ''))) {
+            return {
+              status: 503,
+              data: { error: formatSupabaseError(createErr) },
+            };
+          }
+        }
+
+        const safeName = String(body?.fileName || 'image')
+          .replace(/\.[^.]+$/, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 32) || 'photo';
+        const objectPath = `${folder}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${safeName}.${ext}`;
+
+        const { error: uploadErr } = await sb.storage.from(bucket).upload(objectPath, buffer, {
+          contentType,
+          cacheControl: '31536000',
+          upsert: false,
+        });
+        if (uploadErr) {
+          return {
+            status: 503,
+            data: { error: formatSupabaseError(uploadErr) },
+          };
+        }
+
+        const { data: pubData } = sb.storage.from(bucket).getPublicUrl(objectPath);
+        return {
+          status: 201,
+          data: {
+            url: pubData.publicUrl,
+            storage: 'supabase',
+          },
+        };
+      }
+
       if (method === 'GET' && path === '/api/admin/store') {
         const seedRes = await ensureSeeded(sb);
         if (!seedRes.ok) {

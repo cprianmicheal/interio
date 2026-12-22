@@ -1,6 +1,10 @@
 -- ============================================================================
--- NORVIK FURNITURE AND INTERIORS — SUPABASE POSTGRESQL SCHEMA
--- Run this complete script inside your Supabase SQL Editor.
+-- NORVIK FURNITURE AND INTERIORS — COMPLETE SUPABASE SETUP & SEED SQL SCRIPT
+-- Paste this ENTIRE script into Supabase -> SQL Editor -> New query -> Run.
+-- Safe & idempotent: creates all 12 tables, triggers, RLS security policies,
+-- public image storage bucket (norvik-media), and seeds all default website
+-- data (site config, bank account, payment gateway, 12 categories including
+-- Luxury Interiors, 8 products, and 4 portfolio projects).
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
@@ -9,18 +13,18 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE TABLE IF NOT EXISTS public.site_config (
   id TEXT PRIMARY KEY DEFAULT 'default',
   brand_name TEXT NOT NULL DEFAULT 'NORVIK',
-  sub_brand TEXT NOT NULL DEFAULT 'FURNITURE AND INTERIORS',
+  sub_brand TEXT NOT NULL DEFAULT 'Furniture & Interiors',
   phone TEXT NOT NULL DEFAULT '+234 706 719 4177',
   whatsapp TEXT NOT NULL DEFAULT '2347067194177',
   hours TEXT NOT NULL DEFAULT 'Mon – Sat: 8am – 7pm',
   slogan TEXT NOT NULL DEFAULT 'Crafting Comfort. Inspiring Living.',
-  footer_slogan TEXT NOT NULL DEFAULT 'Where Elegance Meets Comfort',
-  address TEXT NOT NULL DEFAULT 'Lagos & Abuja Delivery Studios, Nigeria',
-  email TEXT NOT NULL DEFAULT 'hello@norvikfurniture.com',
+  footer_slogan TEXT NOT NULL DEFAULT 'Your Dream Home. Our Craftsmanship.',
+  address TEXT NOT NULL DEFAULT 'Plot 14, Lekki-Epe Expressway, Victoria Island / Lekki Phase 1, Lagos, Nigeria',
+  email TEXT NOT NULL DEFAULT 'hello@norvikinteriors.com',
   recovery_pin TEXT NOT NULL DEFAULT 'Noo1001',
   hero_slides JSONB NOT NULL DEFAULT '[]'::jsonb,
-  craftsmanship_title TEXT NOT NULL DEFAULT 'STYLE MEETS COMFORT',
-  craftsmanship_desc TEXT NOT NULL DEFAULT '',
+  craftsmanship_title TEXT NOT NULL DEFAULT 'Our Craftsmanship',
+  craftsmanship_desc TEXT NOT NULL DEFAULT 'From our workshop to your home, experience the fine quality of our handwork.',
   craftsmanship_images JSONB NOT NULL DEFAULT '[]'::jsonb,
   admin_passcode_hash TEXT,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -85,7 +89,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 7. Client Customer Accounts (PBKDF2 / SHA-256 salted hash + 5-trial lockout tracking)
+-- 7. Client Customer Accounts (scrypt salted hash + 5-trial lockout tracking)
 CREATE TABLE IF NOT EXISTS public.customer_accounts (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -210,9 +214,97 @@ CREATE TRIGGER trg_orders_updated_at
   BEFORE UPDATE ON public.orders
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
--- ==================== SEED DEFAULT SITE CONFIG ====================
-INSERT INTO public.site_config (id, brand_name, sub_brand, recovery_pin)
-VALUES ('default', 'NORVIK', 'FURNITURE AND INTERIORS', 'Noo1001')
+-- ==================== SEED ALL DEFAULT WEBSITE DATA ====================
+-- Site Configuration
+INSERT INTO public.site_config (
+  id, brand_name, sub_brand, phone, whatsapp, hours, slogan, footer_slogan,
+  address, email, recovery_pin, hero_slides, craftsmanship_title, craftsmanship_desc, craftsmanship_images
+)
+VALUES (
+  'default',
+  'NORVIK',
+  'Furniture & Interiors',
+  '+234 706 719 4177',
+  '2347067194177',
+  'Mon – Sat: 8am – 7pm',
+  'Crafting Comfort. Inspiring Living.',
+  'Your Dream Home. Our Craftsmanship.',
+  'Plot 14, Lekki-Epe Expressway, Victoria Island / Lekki Phase 1, Lagos, Nigeria',
+  'hello@norvikinteriors.com',
+  'Noo1001',
+  '[
+    {"title":"Modern Furniture for Modern Living","subtitle":"Beautifully crafted sofas, beds, kitchen cabinets and more – designed for your comfort.","image":"/src/assets/images/hero_modern_living_room_1795849439760.jpg"},
+    {"title":"Bespoke Interiors Tailored for Elegance","subtitle":"Hand-built Nigerian hardwood frames, Italian upholstery fabrics, and timeless architectural finishes.","image":"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80"},
+    {"title":"Luxury Kitchens & Master Bedrooms","subtitle":"Precision cabinetry, soft-close hardware, and custom wardrobes crafted to fit your exact space.","image":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"}
+  ]'::jsonb,
+  'Our Craftsmanship',
+  'From our workshop to your home, experience the fine quality of our handwork.',
+  '[
+    {"title":"Precision Hardwood Joinery","image":"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80"},
+    {"title":"Master Upholstery Finishing","image":"https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=800&q=80"},
+    {"title":"Bespoke Kitchen Installation","image":"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"},
+    {"title":"Turnkey Living Room Styling","image":"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"}
+  ]'::jsonb
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Bank Account
+INSERT INTO public.bank_accounts (id, bank_name, account_name, account_number, instructions, active)
+VALUES (
+  'bank-1',
+  'Moniepoint MFB',
+  'NORVIK FURNITURE AND INTERIORS',
+  '8045219301',
+  'Use your full name as transfer narration, then click "I Have Made Payment".',
+  TRUE
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Payment Gateway
+INSERT INTO public.payment_gateways (id, name, payment_link, instructions, active)
+VALUES (
+  'gw-1',
+  'Paystack Online Checkout',
+  'https://paystack.com',
+  'Pay securely by debit card, USSD, or instant bank transfer via gateway.',
+  TRUE
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- All 12 Furniture & Luxury Interior Categories
+INSERT INTO public.categories (id, name, image, sort_order) VALUES
+  ('sofas', 'Sofas & Chairs', 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80', 0),
+  ('beds', 'Beds & Bed Frames', 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80', 1),
+  ('kitchen', 'Kitchen Cabinets', 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80', 2),
+  ('dining', 'Dining Furniture', 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80', 3),
+  ('wardrobes', 'Wardrobes', 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80', 4),
+  ('office', 'Office Furniture', 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80', 5),
+  ('luxury-interiors', 'Luxury Interiors', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80', 6),
+  ('living-room', 'Living Room Sets', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80', 7),
+  ('accent-chairs', 'Accent Chairs', 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80', 8),
+  ('tv-consoles', 'TV Units & Consoles', 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80', 9),
+  ('lighting-decor', 'Lighting & Decor', 'https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=700&q=80', 10),
+  ('outdoor-lounge', 'Outdoor Lounge', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80', 11)
+ON CONFLICT (id) DO NOTHING;
+
+-- All 8 Default Furniture Products
+INSERT INTO public.products (id, name, category_id, price, featured, sections, dimensions, material, description, image) VALUES
+  ('p1', 'Luxury 3-Seater Sofa', 'sofas', 450000, TRUE, ARRAY['hero','new-arrivals','all-products']::TEXT[], '230cm (W) × 95cm (D) × 82cm (H)', 'Kiln-dried hardwood frame, high-density foam, stain-resistant linen fabric', 'Handcrafted Norvik signature 3-seater sofa featuring deep plush cushions, solid wood legs, and timeless channel-tufted elegance.', 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80'),
+  ('p2', 'Modern Bed Frame', 'beds', 380000, TRUE, ARRAY['new-arrivals','all-products']::TEXT[], 'King Size (6ft × 6ft) / Queen Available', 'Solid Mahogany base, soft-touch velvet upholstery, orthopedic slats', 'Low-profile architectural bed frame with a padded headboard designed for luxurious hotel-grade rest in your master suite.', 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80'),
+  ('p3', 'Fitted Kitchen Cabinet', 'kitchen', 650000, TRUE, ARRAY['new-arrivals','all-products']::TEXT[], 'Custom L-Shape / U-Shape / Island', 'Moisture-resistant HDF, Blum soft-close hinges, quartz countertop ready', 'Complete modular fitted kitchen cabinetry with sleek matte woodgrain doors, under-cabinet LED channels, and deep pantry pull-outs.', 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80'),
+  ('p4', 'Elegant Dining Set', 'dining', 520000, TRUE, ARRAY['new-arrivals','all-products']::TEXT[], '6-Seater Table (180cm × 95cm) + 6 Chairs', 'Natural Teak veneer top, solid hardwood legs, suede-upholstered chairs', 'Warm modern dining ensemble built for memorable family gatherings and dinner hosting, complete with six ergonomic padded dining chairs.', 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80'),
+  ('p5', 'Royal L-Shape Sectional', 'sofas', 780000, FALSE, ARRAY['all-products','curated-combos']::TEXT[], '310cm × 190cm Chaise', 'Seasoned Iroko frame, Turkish velvet upholstery, feather-blend cushions', 'Spacious corner sectional sofa designed for contemporary open-plan living rooms, available in custom left or right chaise orientation.', 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80'),
+  ('p6', 'Glass-Door Master Wardrobe', 'wardrobes', 590000, FALSE, ARRAY['all-products']::TEXT[], '240cm (W) × 220cm (H) × 60cm (D)', 'Walnut laminate, tinted tempered glass doors, motion sensor LEDs', 'Floor-to-ceiling boutique wardrobe featuring soft-close drawers, velvet jewelry organizer, and illuminated hanging bays.', 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=80'),
+  ('p7', 'Executive Office Desk Set', 'office', 340000, FALSE, ARRAY['all-products']::TEXT[], '160cm × 80cm Desk + Ergonomic Chair', 'Scratch-resistant oak finish, powder-coated steel frame, cable grommets', 'Sleek executive workstation with side return storage and breathable mesh ergonomic chair for productive home or corporate offices.', 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80'),
+  ('p8', 'Velvet Accent Lounge Chair', 'accent-chairs', 195000, FALSE, ARRAY['all-products','curated-combos']::TEXT[], '78cm (W) × 80cm (D) × 76cm (H)', 'Brushed brass legs, plush boucle/velvet upholstery', 'Sculpted reading and lounge armchair that adds instant warmth and sophistication to bedrooms, lounges, or reception spaces.', 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80')
+ON CONFLICT (id) DO NOTHING;
+
+-- All 4 Portfolio Projects
+INSERT INTO public.projects (id, title, location, category, image, summary) VALUES
+  ('proj1', 'Ikoyi Penthouse Full Furnishing', 'Ikoyi, Lagos', 'Residential Interior', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', 'Custom L-shaped living room sofa, fluted walnut TV media wall, and 8-seater marble dining room installation.'),
+  ('proj2', 'Lekki Phase 1 Contemporary Kitchen', 'Lekki, Lagos', 'Kitchen Cabinetry', 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80', 'Bespoke matte espresso & warm oak kitchen island with integrated appliances and concealed pantry.'),
+  ('proj3', 'Maitama Luxury Villa Bedrooms', 'Abuja', 'Beds & Wardrobes', 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80', 'Four bespoke upholstered king bed frames paired with walk-in glass-front wardrobes.'),
+  ('proj4', 'Victoria Island Executive Suite', 'Victoria Island, Lagos', 'Corporate Office', 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80', 'Boardroom tables, executive desks, acoustic wall paneling, and reception lounge seating.')
 ON CONFLICT (id) DO NOTHING;
 
 -- ==================== ROW LEVEL SECURITY (RLS) ====================
@@ -248,3 +340,13 @@ CREATE POLICY "Public read active payment_gateways" ON public.payment_gateways F
 CREATE POLICY "Public read categories" ON public.categories FOR SELECT USING (TRUE);
 CREATE POLICY "Public read products" ON public.products FOR SELECT USING (TRUE);
 CREATE POLICY "Public read projects" ON public.projects FOR SELECT USING (TRUE);
+
+-- ==================== STORAGE BUCKET FOR UPLOADED IMAGES ====================
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('norvik-media', 'norvik-media', TRUE, 4194304, ARRAY['image/jpeg', 'image/png', 'image/webp'])
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public read norvik-media" ON storage.objects;
+CREATE POLICY "Public read norvik-media"
+  ON storage.objects FOR SELECT
+  USING (bucket_id = 'norvik-media');
